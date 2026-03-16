@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@yield('title','Clientes • FQ')</title>
+  @vite(['resources/css/app.css','resources/js/app.js'])
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+  {{-- NAV SUPERIOR CON LOGO --}}
+  <header class="bg-gradient-to-br from-slate-800 to-slate-900 p-4">
+    <div class="flex flex-col md:flex-row items-start md:items-center md:justify-between gap-3 mb-4">
+      <div class="flex items-center gap-3">
+        <img src="/img/logo.png" alt="Logo" class="w-12 h-12 rounded-xl bg-purple-600 p-2">
+        <div>
+          <h1 class="text-white font-bold text-xl">Clientes FQ</h1>
+          <p class="text-slate-400 text-sm">Sistema de Gestión</p>
+        </div>
+      </div>
+
+      {{-- Botones de navegación entre sistemas - responsive --}}
+      <div class="flex items-center gap-2 w-full md:w-auto">
+        <a href="{{ route('inv.index') }}"
+           class="flex-1 md:flex-none px-3 md:px-4 py-2 rounded-lg bg-gradient-to-r from-pink-500 to-pink-600 text-white text-xs md:text-sm font-medium hover:from-pink-600 hover:to-pink-700 hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-pink-500/50 text-center">
+          <span class="hidden md:inline">🌸 </span>Aromas
+        </a>
+        <a href="{{ route('papel.index') }}"
+           class="flex-1 md:flex-none px-3 md:px-4 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-blue-600 text-white text-xs md:text-sm font-medium hover:from-blue-600 hover:to-blue-700 hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-blue-500/50 text-center">
+          <span class="hidden md:inline">📄 </span>Papel
+        </a>
+        <div class="flex-1 md:flex-none px-3 md:px-4 py-2 rounded-lg bg-gradient-to-r from-purple-500 to-purple-600 text-white text-xs md:text-sm font-medium shadow-lg shadow-purple-500/50 text-center">
+          <span class="hidden md:inline">👥 </span>Clientes
+        </div>
+      </div>
+    </div>
+  </header>
+
+  {{-- Línea separadora sutil --}}
+  <div class="bg-gradient-to-r from-purple-500 via-pink-500 to-purple-500 h-1"></div>
+
+  {{-- flashes --}}
+  @if(session('ok'))
+    <div class="mx-4 mt-3 px-4 py-2 rounded-lg bg-emerald-100 text-emerald-700 text-sm">{{ session('ok') }}</div>
+  @endif
+  @if($errors->any())
+    <div class="mx-4 mt-3 px-4 py-2 rounded-lg bg-rose-100 text-rose-700 text-sm">{{ $errors->first() }}</div>
+  @endif
+
+  {{-- CONTENIDO DE CADA PÁGINA --}}
+  @yield('content')
+
+  @stack('scripts')
+</body>
+</html>
