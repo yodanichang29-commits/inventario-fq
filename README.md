@@ -52,6 +52,6 @@ php artisan serve
 
 ## 👨‍💻 Desarrollador
 
-**Martin Danchang**  
+**Martin Daniel Chang Aguilera**  
 Estudiante de Informática Administrativa — UNAH  
 📧 martindanchang@gmail.com
